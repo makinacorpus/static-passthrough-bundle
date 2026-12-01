@@ -36,7 +36,9 @@ composer.lock
 /web/bundles/
 /web/uploads/
 
-# PHPUnit
+# PHPUnit and PHP CS fixer
+/.php-cs-fixer.cache
+/.phpunit.result.cache
 /app/phpunit.xml
 /phpunit.xml
 
