@@ -12,7 +12,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class StaticPassthroughControllerTest extends KernelTestCase
 {
-    public function testBrowsingExistingFile()
+    public function testBrowsingExistingFile(): void
     {
         $controller = new StaticPassthroughController();
 
@@ -30,7 +30,7 @@ class StaticPassthroughControllerTest extends KernelTestCase
         );
     }
 
-    public function testBrowsingNoneExistingFile()
+    public function testBrowsingNoneExistingFile(): void
     {
         $controller = new StaticPassthroughController();
 
@@ -38,7 +38,7 @@ class StaticPassthroughControllerTest extends KernelTestCase
         $controller->passthrough(new Request(), \dirname(__DIR__), 'Resources', 'bar.html');
     }
 
-    public function testBrowsingFileOutsideRootDir()
+    public function testBrowsingFileOutsideRootDir(): void
     {
         $controller = new StaticPassthroughController();
 
@@ -46,7 +46,7 @@ class StaticPassthroughControllerTest extends KernelTestCase
         $controller->passthrough(new Request(), \dirname(__DIR__), '..', 'README.md');
     }
 
-    public function testBrowsingFileWithoutExtension()
+    public function testBrowsingFileWithoutExtension(): void
     {
         $controller = new StaticPassthroughController();
 
@@ -56,7 +56,7 @@ class StaticPassthroughControllerTest extends KernelTestCase
         );
     }
 
-    public function testBrowsingFolderWithIndex()
+    public function testBrowsingFolderWithIndex(): void
     {
         $controller = new StaticPassthroughController();
 

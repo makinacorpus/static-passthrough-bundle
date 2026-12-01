@@ -20,38 +20,38 @@ class StaticPassthroughController extends AbstractController
         $filename = \sprintf("%s/%s", $absoluteRootFolder, $path);
 
         // Check if file exists
-        if (!($realPath = \realpath($filename)) || \is_dir($filename)) {
+        if (!($realPath = realpath($filename)) || is_dir($filename)) {
             // If $filename does not exist, we try an hypothetical
             // $filename . '.html' or $filename . '/index.html'
             return $this->redirectToHtml($request, $filename);
         }
 
         // Check if user tries to get a file outside root folder
-        if (false === \strpos($realPath, $absoluteRootFolder)) {
+        if (false === strpos($realPath, $absoluteRootFolder)) {
             throw new AccessDeniedHttpException(\sprintf("Can't access '%s': it's outside '%s'", $filename, $rootFolder));
         }
 
         return new Response(
-            \file_get_contents($filename),
+            (string) file_get_contents($filename),
             200,
             [
                 'Content-Transfer-Encoding', 'binary',
                 'Content-Type' => $this->getMimeType($filename),
-                'Content-Length' => \filesize($filename),
+                'Content-Length' => filesize($filename),
             ]
         );
     }
 
     private function redirectToHtml(Request $request, string $filename): RedirectResponse
     {
-        $filename = \rtrim($filename, '/');
+        $filename = rtrim($filename, '/');
 
         $suffix = '.html';
         // If file does not exist, we check if we have a index.html file instead
-        if (!\file_exists($filename . $suffix)) {
+        if (!file_exists($filename . $suffix)) {
             $suffix = '/index.html';
 
-            if (!\file_exists($filename . $suffix)) {
+            if (!file_exists($filename . $suffix)) {
                 throw new NotFoundHttpException(\sprintf("'%s' file can't be found", $filename));
             }
         }
@@ -60,7 +60,7 @@ class StaticPassthroughController extends AbstractController
             '%s%s%s%s',
             $request->getSchemeAndHttpHost(),
             $request->getBaseUrl(),
-            \rtrim($request->getPathInfo(), '/'),
+            rtrim($request->getPathInfo(), '/'),
             $suffix
         ));
     }
@@ -68,10 +68,10 @@ class StaticPassthroughController extends AbstractController
     private function getMimeType(string $filename): string
     {
         $mimeTypes = new MimeTypes();
-        $extension = \pathinfo($filename, \PATHINFO_EXTENSION);
+        $extension = pathinfo($filename, \PATHINFO_EXTENSION);
 
         if (\count($types = $mimeTypes->getMimeTypes($extension))) {
-            return \reset($types);
+            return reset($types);
         }
 
         return $mimeTypes->guessMimeType($filename) ?? '';

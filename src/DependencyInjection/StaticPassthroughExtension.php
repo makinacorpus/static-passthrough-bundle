@@ -13,6 +13,7 @@ use Symfony\Component\HttpKernel\DependencyInjection\ConfigurableExtension;
 
 class StaticPassthroughExtension extends ConfigurableExtension
 {
+    #[\Override] // @phpstan-ignore missingType.iterableValue
     protected function loadInternal(array $mergedConfig, ContainerBuilder $container): void
     {
         // Set Static Passthrough parameter in container

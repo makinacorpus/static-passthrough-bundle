@@ -16,6 +16,9 @@ final class StaticPassthroughRouteLoader implements RouteLoaderInterface
     /** @var string[][] */
     private array $definitions;
 
+    /**
+     * @param array<mixed> $definitions
+     */
     public function __construct(string $projectDir, array $definitions)
     {
         $this->projectDir = $projectDir;

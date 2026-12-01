@@ -14,7 +14,7 @@ use Symfony\Component\Yaml\Parser;
 
 class StaticPassthroughExtensionTest extends TestCase
 {
-    public function testCorrectConfiguration()
+    public function testCorrectConfiguration(): void
     {
         $configs = (new Parser())->parse(<<<EOF
         static_passthrough:
@@ -51,7 +51,7 @@ class StaticPassthroughExtensionTest extends TestCase
         self::assertTrue($container->hasDefinition(StaticPassthroughRouteLoader::class));
     }
 
-    public function testConfigurationWithoutRootFolderShouldFail()
+    public function testConfigurationWithoutRootFolderShouldFail(): void
     {
         $configs = (new Parser())->parse(<<<EOF
         static_passthrough:
@@ -70,7 +70,7 @@ class StaticPassthroughExtensionTest extends TestCase
         $loader->load($configs, new ContainerBuilder());
     }
 
-    public function testConfigurationWithoutPathPrefixShouldFail()
+    public function testConfigurationWithoutPathPrefixShouldFail(): void
     {
         $configs = (new Parser())->parse(<<<EOF
         static_passthrough:

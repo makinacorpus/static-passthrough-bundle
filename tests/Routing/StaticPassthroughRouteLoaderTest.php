@@ -10,7 +10,7 @@ use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 
 class StaticPassthroughRouteLoaderTest extends TestCase
 {
-    public function testRouteLoader()
+    public function testRouteLoader(): void
     {
         $routeLoader = new StaticPassthroughRouteLoader(
             '/path/to/project',
@@ -41,7 +41,7 @@ class StaticPassthroughRouteLoaderTest extends TestCase
         self::assertSame('MakinaCorpus\StaticPassthroughBundle\Controller\StaticPassthroughController::passthrough', $route->getDefault('_controller'));
     }
 
-    public function testRouteLoaderWithConfWithoutRootFolder()
+    public function testRouteLoaderWithConfWithoutRootFolder(): void
     {
         $routeLoader = new StaticPassthroughRouteLoader(
             '/path/to/project',
@@ -56,7 +56,7 @@ class StaticPassthroughRouteLoaderTest extends TestCase
         $routeLoader->loadRoutes();
     }
 
-    public function testRouteLoaderWithConfWithoutPathPrefix()
+    public function testRouteLoaderWithConfWithoutPathPrefix(): void
     {
         $routeLoader = new StaticPassthroughRouteLoader(
             '/path/to/project',

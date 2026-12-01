@@ -1,0 +1,10 @@
+parameters:
+  level: 8
+  treatPhpDocTypesAsCertain: false
+  paths:
+    - src/
+    - tests/
+  # We want the Override attribute everywhere except for migrations
+  # which are generated.
+  checkMissingOverrideMethodAttribute: true
+  ignoreErrors:

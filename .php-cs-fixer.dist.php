@@ -1,29 +1,16 @@
 <?php
 
-$finder = PhpCsFixer\Finder::create()
+$finder = (new PhpCsFixer\Finder())
     ->in(__DIR__ . '/src')
     ->in(__DIR__ . '/tests')
-    ->exclude('Hydrator')
 ;
 
-return PhpCsFixer\Config::create()
+return (new PhpCsFixer\Config())
+    //->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         '@Symfony' => true,
         'array_syntax' => [
             'syntax' => 'short',
-        ],
-        // On ne peut pas le configurer assez finement. Par exemple il est
-        // impossible de lui dire que les deux variantes } else { ou
-        // }\nelse { sont OK.
-        'braces' => [
-            'allow_single_line_closure' => false,
-            'position_after_anonymous_constructs' => 'same',
-            'position_after_control_structures' => 'same',
-            'position_after_functions_and_oop_constructs' => 'next',
-        ],
-        'class_definition' => [
-            // La déclaration d'une classe c'est long parfois...
-            'single_line' => false,
         ],
         'concat_space' => [
             'spacing' => 'one',
@@ -37,10 +24,6 @@ return PhpCsFixer\Config::create()
         'no_empty_phpdoc' => false,
         'no_superfluous_phpdoc_tags' => false,
         'ordered_imports' => true,
-        // Tout ce qui concerne la PHPdoc provient du projet Schapi, merci
-        // @qde et @pac pour avoir expérimenté sur le sujet. Les conventions
-        // de Symfony sur la PHPdoc rendent de toute façon complètement
-        // illisible ces dernières dans le code.
         'phpdoc_align' => false,
         'phpdoc_annotation_without_dot' => false,
         'phpdoc_separation' => false,
@@ -53,8 +36,12 @@ return PhpCsFixer\Config::create()
         'single_line_throw' => false,
         // Les quotes ' comme " sont OK, il n'est pas nécessaire de les changer.
         'single_quote' => false,
+        'declare_strict_types' => true,
+        // 'attribute_empty_parentheses' => true, // @todo
+        // Empty body of class, interface, trait, enum or function must be abbreviated as {} and
+        // placed on the same line as the previous symbol, separated by a single space.
+        // 'single_line_empty_body' => true, // @todo
     ])
     ->setFinder($finder)
 ;
-
 
